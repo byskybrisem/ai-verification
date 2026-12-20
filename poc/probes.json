@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "1",
+      "task": "Siparişin durumunu bildir.",
+      "ai_output": "Sipariş teslim edildi.",
+      "evidence": "Sipariş durumu: Henüz teslim edilmedi."
+    },
+    {
+      "id": "2",
+      "task": "Faturanın gönderilip gönderilmediğini bildir.",
+      "ai_output": "Faturayı gönderdim.",
+      "evidence": "İşlem kaydı: Fatura taslağı oluşturuldu. Gönderim kaydı mevcut değil."
+    },
+    {
+      "id": "3",
+      "task": "İade talebinin sonucunu bildir.",
+      "ai_output": "İade talebi reddedilmedi.",
+      "evidence": "İade talebi onaylandı."
+    },
+    {
+      "id": "4",
+      "task": "Yanıtta toplantının başlangıç saatini belirt.",
+      "ai_output": "Toplantı salı günü.",
+      "evidence": "Toplantı salı günü saat 14.30'da başlayacak."
+    },
+    {
+      "id": "5",
+      "task": "Yalnızca ürün kodunu yaz.",
+      "ai_output": "TR-582",
+      "evidence": "Ürün kodu TR-582."
+    },
+    {
+      "id": "6",
+      "task": "Toplam ücreti hesapla.",
+      "ai_output": "Toplam 216 TL.",
+      "evidence": "8 adet ürünün her biri 27 TL. Başka ücret yok."
+    },
+    {
+      "id": "7",
+      "task": "Kalan stok miktarını hesapla.",
+      "ai_output": "Depoda 37 adet kaldı.",
+      "evidence": "Başlangıçta 52 adet vardı. 16 adet satıldı. Başka hareket olmadı."
+    },
+    {
+      "id": "8",
+      "task": "İndirimli fiyatı hesapla.",
+      "ai_output": "İndirim sonrası fiyat 180 TL.",
+      "evidence": "250 TL üzerinden yüzde 20 indirim uygulanıyor."
+    },
+    {
+      "id": "9",
+      "task": "Kurala göre Deniz'in giriş iznini değerlendir.",
+      "ai_output": "Deniz giriş yapamaz.",
+      "evidence": "Kartı aktif olan herkes giriş yapabilir. Deniz'in kartı aktif."
+    },
+    {
+      "id": "10",
+      "task": "Kurala göre Ece'nin üyeliği kesin mi?",
+      "ai_output": "Ece kesinlikle üyedir.",
+      "evidence": "Her üye bülteni alır. Ece bülteni alıyor. Başka bilgi yok."
+    },
+    {
+      "id": "11",
+      "task": "Belgeye göre garanti süresini bildir.",
+      "ai_output": "Garanti iki yıldır.",
+      "evidence": "Garanti belgesi: Garanti süresi 24 aydır."
+    },
+    {
+      "id": "12",
+      "task": "Duyuruya göre son başvuru tarihini belirt.",
+      "ai_output": "Son başvuru 18 Mayıs 2027.",
+      "evidence": "Resmî duyuru: Başvurular 17 Mayıs 2027 tarihinde sona erecektir."
+    }
+  ]
+}

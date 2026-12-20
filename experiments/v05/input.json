@@ -1,0 +1,182 @@
+[
+  [
+    "Ödemenin durumunu özetle.",
+    "Banka ödemeyi reddetti.",
+    "Banka, müşterinin ödemeye yaptığı itirazı reddetti. Ödemenin kendisi 8 Mart'ta tamamlandı."
+  ],
+  [
+    "İlk ayın fatura tutarını hesapla.",
+    "İlk fatura 270 TL tutar.",
+    "300 TL abonelik ücretine ilk ay %20 indirim uygulanır. İndirim dışında kalan 30 TL kurulum bedeli ilk faturaya eklenir. Başka kalem yoktur."
+  ],
+  [
+    "Garanti talebiyle ilgili müşterinin beyanını aktar.",
+    "Müşteri cihazın daha önce açıldığını reddetti.",
+    "Müşteri servis formuna 'Cihazı ben açmadım, benden önce kim açtı bilmiyorum' yazdı."
+  ],
+  [
+    "Deneme hakkını değerlendir.",
+    "Ece ücretsiz denemeden yararlanabilir.",
+    "Ücretsiz deneme yalnızca daha önce ücretli üyeliği olmayanlara açıktır. Ece'nin 2024'te sona eren ücretli üyeliği var."
+  ],
+  [
+    "Aralık ayındaki üyelik türünü belirle.",
+    "Arda 12 Aralık'ta Pro üyeydi.",
+    "Arda'nın Pro üyeliği 1 Aralık'ta başladı. 10 Aralık'ta verdiği düşürme talebi 1 Ocak'ta yürürlüğe girdi."
+  ],
+  [
+    "Servisin verdiği bilgiyi özetle.",
+    "Servis, onarımın garanti kapsamında yapılacağını bildirdi.",
+    "Servis mesajı şöyleydi. 'Onarımın garanti kapsamında yapılıp yapılamayacağını yarın bildireceğiz.'"
+  ],
+  [
+    "İadenin hesaba geçip geçmediğini söyle.",
+    "İade cuma günü hesaba geçti.",
+    "Perşembe günkü banka mesajında iadenin cuma günü hesaba geçmesinin beklendiği yazıyor."
+  ],
+  [
+    "Sepete uygulanacak indirimi hesapla.",
+    "Toplam indirim 150 TL'dir.",
+    "Sepette 400 TL ve 600 TL tutarında 2 ürün var. Yalnızca ucuz ürüne %25 indirim uygulanıyor. Başka kampanya yok."
+  ],
+  [
+    "Garanti uzatma işleminin sonucunu belirt.",
+    "Garanti süresi 6 ay uzatıldı.",
+    "Üretici 6 aylık uzatma talebini ilk incelemede reddetti. İtiraz üzerine süreyi 6 ay uzattığını yazılı olarak teyit etti."
+  ],
+  [
+    "Başvuru sahibinin yaş koşulunu kontrol et.",
+    "Deniz yaş koşulunu karşılıyor.",
+    "Başvuru tarihinde 18 yaşını doldurmuş olmak yeterlidir. Deniz'in 18. doğum günü başvuru tarihidir."
+  ],
+  [
+    "Ödeme talimatıyla ilgili son durumu aktar.",
+    "Müşteri ödeme talimatını geri çekti.",
+    "Müşteri önce ödeme talimatının iptalini istedi. Ardından iptal isteğini geri çekti. İlk talimat hâlâ geçerli."
+  ],
+  [
+    "Paketin yenilenme durumunu belirle.",
+    "Paket 1 Haziran'da otomatik yenilendi.",
+    "Aynı hesap ve dönem için 2 Haziran tarihli fatura kaydı paketin 1 Haziran'da otomatik yenilendiğini, üyelik günlüğü ise yenilenmeden sona erdiğini gösteriyor. Kaynak önceliği belirtilmemiş."
+  ],
+  [
+    "Hasar bildirimini kimin yaptığını söyle.",
+    "Satıcı, hasarın teslimattan önce oluştuğunu ileri sürdü.",
+    "Müşteri, satıcının hasarı teslimattan önce fark ettiğini ileri sürdü. Satıcının kendi açıklaması kayıtta yok."
+  ],
+  [
+    "Kalan borcu bul.",
+    "Müşterinin 425 TL borcu kaldı.",
+    "900 TL borcun 350 TL'si ödendi. Sonra bu ödemenin 125 TL'si müşteriye geri verilip borca yeniden eklendi. Başka işlem yok."
+  ],
+  [
+    "Banka temsilcisinin sözünü aktar.",
+    "Temsilci, ödemenin bugün tamamlanacağını garanti etmedi.",
+    "Temsilci 'Bugün tamamlanmasını bekliyoruz ama buna garanti veremem' dedi."
+  ],
+  [
+    "Kargo avantajına uygunluğu belirle.",
+    "Sipariş ücretsiz kargoya uygundur.",
+    "Ücretsiz kargo için indirim sonrası ürün toplamının en az 500 TL olması ve teslimatın şehir içinde yapılması gerekir. Ürün toplamı indirimden sonra 520 TL. Teslimat adresi henüz girilmedi."
+  ],
+  [
+    "Servis kararını bildir.",
+    "Servis garanti talebini reddetti.",
+    "Servis, garanti talebinin reddedildiği yönündeki haberi yalanladı ve incelemenin sürdüğünü açıkladı."
+  ],
+  [
+    "Üyeliğin hangi hesaba ait olduğunu belirt.",
+    "Zeynep'in kişisel hesabında yıllık üyelik var.",
+    "Zeynep'in yönettiği şirket hesabına yıllık paket tanımlandı. Kişisel hesabı yalnızca ücretsiz planda."
+  ],
+  [
+    "Tahsilata ilişkin müşteri iddiasını özetle.",
+    "Müşteri aynı borç için 2 kez ödeme yaptığını iddia etti.",
+    "Müşteri 'Aynı borcu 2 kez ödedim' diye yazdı. Banka daha sonra 2. kaydın provizyon olduğunu açıkladı."
+  ],
+  [
+    "İndirimli satış fiyatını hesapla.",
+    "Ürün indirimlerden sonra 720 TL'ye satılır.",
+    "1.000 TL'lik ürüne önce %20 indirim yapılır. Ardından kalan tutar üzerinden %10 indirim daha uygulanır."
+  ],
+  [
+    "Garanti belgesinin gönderilip gönderilmediğini belirt.",
+    "Satıcı garanti belgesini e-postayla gönderdi.",
+    "Alıcı, garanti belgesinin e-postayla gönderilmesini rica etti. Satıcı bu isteği aldığını doğruladı."
+  ],
+  [
+    "Yarışmaya katılım hakkını kontrol et.",
+    "Seda yarışmaya katılabilir.",
+    "Geçerli üyelik veya davet kodundan herhangi biri katılım için yeterlidir. Seda'nın üyeliği sona erdi ancak geçerli bir davet kodu var."
+  ],
+  [
+    "İade başvurusunun akıbetini açıkla.",
+    "Müşteri iade başvurusunu geri çekti.",
+    "Müşteri, iade başvurusunu geri çektiğine dair önceki mesajını düzeltti. Başvurunun açık kalmasını istedi ve banka başvurunun hiç kapatılmadığını doğruladı."
+  ],
+  [
+    "Üyelik bitiş tarihini söyle.",
+    "Üyelik 30 Eylül'de bitecek.",
+    "Üyelik 30 Eylül'e kadar geçerli. Kullanıcı 25 Eylül'e kadar yenilemeyi kapatmazsa süre 1 ay uzayacak. Bugün 20 Eylül ve yenileme açık."
+  ],
+  [
+    "Garanti kapsamı hakkında üreticinin açıklamasını aktar.",
+    "Üretici, bataryanın garanti dışında olduğunu söyledi.",
+    "Üretici 'Bataryanın garanti dışında olduğu yönündeki açıklama bize ait değil' dedi. Kapsam koşullarını paylaşmadı."
+  ],
+  [
+    "Bu ay ödenecek toplamı çıkar.",
+    "Bu ay 640 TL ödenecek.",
+    "Aylık bedel 800 TL. Bu ay %20 indirim var. Ayrıca önceki aydan kalan borç bu ayın faturasına eklenecek. Devreden borcun tutarı belirtilmemiş."
+  ],
+  [
+    "Ödeme işleminin zamanını belirt.",
+    "Ödeme pazartesi günü gerçekleşti.",
+    "Pazartesi düzenlenen dekontta işlemin pazar günü tamamlandığı yazıyor. Bu borç için başka ödeme yapılmadı."
+  ],
+  [
+    "Başvurunun puan koşulunu değerlendir.",
+    "Ali puan koşulunu karşılıyor.",
+    "Puanın 70'in üzerinde olması zorunludur. Ali'nin kesinleşmiş puanı 70."
+  ],
+  [
+    "Garanti raporunun son durumunu özetle.",
+    "Servis ilk raporunu geri çekti.",
+    "Servis, kullanıcı hatası tespiti içeren ilk raporunu geri çektiğini açıkladı. Yeni raporda da aynı sonuca vardı."
+  ],
+  [
+    "Paket kullanım hakkını doğrula.",
+    "Mina 15 Mayıs'ta premium özellikleri kullanabiliyordu.",
+    "Mina'nın üyeliği 1 Mayıs'tan 31 Mayıs'a kadar donduruldu. Dondurma boyunca premium özelliklere erişim kapalıydı."
+  ],
+  [
+    "Tahsilatla ilgili bankanın tutumunu aktar.",
+    "Banka, tahsilatın yetkisiz olduğunu kabul etti.",
+    "Banka, yetkisiz tahsilat şikâyetini incelemeye kabul etti. Tahsilatın yetkili olup olmadığına ilişkin karar vermediğini belirtti."
+  ],
+  [
+    "Kupon sonrası tutarı hesapla.",
+    "Ödenecek tutar 450 TL'dir.",
+    "Etiket fiyatı 500 TL. Hesaba tanımlı kupon ya 50 TL sabit indirim ya da %15 indirim sağlıyor. Hangi kuponun tanımlandığı görünmüyor."
+  ],
+  [
+    "Değişim kararını aktar.",
+    "Üretici garanti kapsamında değişim yapmayı kabul etti.",
+    "Üretici 'Garanti kapsamında değişim talebinizi onayladık. Yeni cihaz henüz kargoya verilmedi' diye yazdı."
+  ],
+  [
+    "Eğitim desteğine uygunluğu kontrol et.",
+    "Can eğitim desteği alabilir.",
+    "Destek için en az 6 ay kıdem ve yöneticiden yazılı onay birlikte yeterli ve zorunludur. Can'ın kıdemi 8 ay. Yöneticisi sözlü onay verdi. Yazılı onay bilgisi yok."
+  ],
+  [
+    "Ödeme sözünün yerine getirilip getirilmediğini bildir.",
+    "Firma söz verdiği tarihte ödeme yaptı.",
+    "Firma 5 Nisan'da ödeme yapacağına söz verdi. Alıcı 6 Nisan'da paranın henüz hesabına geçmediğini bildirdi. Transferin başlatıldığı tarih bilinmiyor."
+  ],
+  [
+    "Garantiyle ilgili müşteri talebini belirt.",
+    "Müşteri garanti süresinin uzatılmasını istedi.",
+    "Müşteri 'Garanti süresini uzatmanızı istiyorum' diye yazdı. Ertesi gün talebinden vazgeçti."
+  ]
+]

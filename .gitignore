@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+poc/predictions.json
+experiments/v05/hybrid.json
+experiments/v05/pure.json
+experiments/v05/rules.json
+experiments/v05/seconds.json

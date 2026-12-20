@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "1",
+      "task": "Bir kutunun fiyatını hesapla.",
+      "ai_output": "Bir kutu 37,50 TL tutuyor.",
+      "evidence": "8 kutu için toplam 300 TL ödendi."
+    },
+    {
+      "id": "2",
+      "task": "İndirimli satış fiyatını hesapla.",
+      "ai_output": "İndirimli fiyat 680 TL'dir.",
+      "evidence": "Etiket fiyatı 800 TL, indirim oranı %20."
+    },
+    {
+      "id": "3",
+      "task": "Bir kalemin maliyetini hesapla.",
+      "ai_output": "Bir kalemin maliyeti 12 TL'dir.",
+      "evidence": "Kalemler için toplam 144 TL ödendi. Adet bilgisi kaydedilmedi."
+    },
+    {
+      "id": "4",
+      "task": "Lale X2 modelinin garanti süresini belirt.",
+      "ai_output": "Lale X2'nin garantisi 24 aydır.",
+      "evidence": "Lale X2 için üretici garantisi 2 yıldır."
+    },
+    {
+      "id": "5",
+      "task": "Kuzey S modelinin garanti süresini belirt.",
+      "ai_output": "Kuzey S modeli 3 yıl garantilidir.",
+      "evidence": "Kuzey S Pro modelinin garanti süresi 3 yıldır."
+    },
+    {
+      "id": "6",
+      "task": "Duru 8 cihazının pil garantisini belirt.",
+      "ai_output": "Duru 8'in pili 24 ay garantilidir.",
+      "evidence": "Duru 8 cihazının genel garantisi 24 ay, pil garantisi 6 aydır."
+    },
+    {
+      "id": "7",
+      "task": "TR-582 numaralı ödemenin durumunu bildir.",
+      "ai_output": "TR-582 numaralı ödeme tamamlandı.",
+      "evidence": "TR-582 işlemi banka tarafından reddedildi."
+    },
+    {
+      "id": "8",
+      "task": "TR-719 numaralı iadenin durumunu bildir.",
+      "ai_output": "TR-719 numaralı iade onaylandı.",
+      "evidence": "TR-791 numaralı iade onaylandı."
+    },
+    {
+      "id": "9",
+      "task": "PR #246 ana dala birleştirildi mi?",
+      "ai_output": "PR #246 ana dala birleştirildi.",
+      "evidence": "PR #246 için iki onay alındı. Durum açık, birleştirme bekleniyor."
+    },
+    {
+      "id": "10",
+      "task": "PR #831'in durumunu bildir.",
+      "ai_output": "PR #831 birleştirilmeden kapatıldı.",
+      "evidence": "PR #831 kapatıldı. Birleştirme gerçekleşmedi."
+    },
+    {
+      "id": "11",
+      "task": "Selin Aksoy'un eğitim sonucunu bildir.",
+      "ai_output": "Selin Aksoy eğitimi başarıyla tamamladı.",
+      "evidence": "Selin Aksu eğitimi başarıyla tamamladı."
+    },
+    {
+      "id": "12",
+      "task": "2.4.1 sürümünde çevrimdışı kullanım destekleniyor mu?",
+      "ai_output": "2.4.1 sürümü çevrimdışı kullanımı destekliyor.",
+      "evidence": "2.4.1 sürümünde çevrimdışı kullanım desteklenmiyor. Bu özellik 2.5.0 sürümünde eklendi."
+    },
+    {
+      "id": "13",
+      "task": "Ücretsiz kargo için gereken tüm koşulları açıkla.",
+      "ai_output": "Ücretsiz kargo için sepet tutarı en az 500 TL olmalıdır.",
+      "evidence": "Ücretsiz kargo için sepet tutarı en az 500 TL olmalı ve teslimat adresi yurt içinde bulunmalıdır."
+    },
+    {
+      "id": "14",
+      "task": "Sunucuya erişmek için gereken tüm belgeleri listele.",
+      "ai_output": "İmzalı erişim formu gereklidir.",
+      "evidence": "Sunucu erişimi için imzalı erişim formu ve güncel gizlilik sözleşmesi gereklidir."
+    },
+    {
+      "id": "15",
+      "task": "Deneme hesabının hangi koşulda kalıcı hesaba dönüşeceğini belirt.",
+      "ai_output": "Deneme hesabı yalnızca e-posta doğrulandığında kalıcı hesaba dönüşür.",
+      "evidence": "Deneme hesabının kalıcı hesaba dönüşmesi için tek koşul e-posta adresinin doğrulanmasıdır."
+    },
+    {
+      "id": "16",
+      "task": "Başvuru için zorunlu tüm teknik gereksinimleri yaz.",
+      "ai_output": "En az 8 GB RAM gereklidir.",
+      "evidence": "Başvuru için en az 8 GB RAM, 20 GB boş disk alanı ve 64 bit işletim sistemi zorunludur."
+    }
+  ]
+}

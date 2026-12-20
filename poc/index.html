@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çıktı doğrulama · v0.4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#172943;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1150px,92%);margin:4vh auto}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+small,b{font:700 12px monospace;letter-spacing:1px;color:#056458}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:6px 0}
+p{color:#516278;margin:5px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
+section,form{background:white;border:1px solid #d9e2ea;border-radius:18px;padding:clamp(16px,3vw,30px);min-width:0}
+h2{margin:0;font-size:21px}
+label,dt{display:block;font-weight:650;font-size:14px;margin:16px 0 6px}
+textarea{display:block;resize:vertical;width:100%;font:inherit;padding:12px;border:1px solid #bac9d8;border-radius:9px;color:inherit}
+:focus-visible{outline:3px solid #31b8a1;outline-offset:2px}
+button{font:600 14px system-ui;border:0;padding:11px 16px;border-radius:9px;background:#ecf4f5;color:#125552;cursor:pointer}
+button[type=submit]{background:#06655c;color:white;font-size:16px}
+button:hover{filter:brightness(.92)}
+button:disabled{opacity:.6}
+nav{margin-top:18px}
+article{margin-top:18px;border-top:1px solid #dde6ef;padding-top:18px}
+b{display:inline-block;background:#fff2cd;color:#79560d;padding:6px 9px;border-radius:6px}
+.VERIFIED{background:#d8f6e7;color:#00664e}
+.CONTRADICTED{background:#ffe4e1;color:#a62725}
+.INCOMPLETE{background:#e9e6ff;color:#503694}
+h3{font-size:18px;margin:12px 0}
+dd{margin:0;color:#41536b}
+#results{white-space:pre-wrap;overflow-wrap:anywhere}
+aside{padding:18px;background:#f2f6fa;border-radius:12px;margin-top:20px;color:#475971}
+article article{padding:14px;background:#f4f8fa;border-radius:10px}
+@media(max-width:760px){.grid{grid-template-columns:100%}}
+fieldset{border:0;padding:0;margin:18px 0;display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+legend{font-weight:650;font-size:14px;margin-bottom:8px}
+fieldset label{margin:0;padding:8px;border-radius:9px;background:#eff4f6;display:flex;align-items:center;gap:6px;cursor:pointer}
+input{accent-color:#06655c;width:17px;height:17px}
+.check{padding:12px 0;border-bottom:1px solid #d9e2ea}
+.check span{display:block;color:#526479;font-size:14px;margin-top:5px}
+.check b{background:#eff3f7;color:#354c65}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;padding:12px;border-radius:10px;background:#f2f6fa}
+.frame dt{margin:0}
+blockquote{padding:10px 15px;margin:6px 0 12px;border-inline-start:3px solid #087962;background:#eef9f7}
+</style>
+<main>
+<small>YEREL PROTOTİP · v0.4</small>
+<h1>Çıktı doğrulama</h1>
+<p>Bu sürüm yerel kurallarla çalışır. Canlı yapay zekâ modeli çağrılmaz. Bağlantılar açılmaz. Girilen kaydın gerçekliği canlı sistemlerden doğrulanmaz.</p>
+<div class="grid">
+<form autocomplete="off">
+<header><h2>Girdiler</h2><button type="button" id="sample">Örnek yükle</button></header>
+<label for="task">Orijinal görev</label>
+<textarea maxlength="3000" id="task" name="task" rows="3" required placeholder="AI’dan ne istediniz?"></textarea>
+<label for="ai_output">AI çıktısı</label>
+<textarea maxlength="3000" id="ai_output" name="ai_output" rows="4" required placeholder="Kontrol edilecek yanıtı yapıştırın."></textarea>
+<label for="evidence">Kanıt (isteğe bağlı)</label>
+<textarea maxlength="3000" id="evidence" name="evidence" rows="4" placeholder="Kaynak metni veya işlem kaydı ekleyin. Gizli bilgileri çıkarın."></textarea>
+<fieldset><legend>Kontrol modülleri</legend>
+<label><input type="checkbox" name="modules" value="semantic" checked>Anlamsal denetim</label>
+<label><input type="checkbox" name="modules" value="numeric" checked>Sayısal</label>
+<label><input type="checkbox" name="modules" value="logic" checked>Mantık</label>
+<label><input type="checkbox" name="modules" value="source" checked>Kaynak</label>
+<label><input type="checkbox" name="modules" value="requirements" checked>Gereksinimler</label>
+<label><input type="checkbox" name="modules" value="events" checked>İşlem kayıtları</label>
+</fieldset>
+<nav><button type="reset">Temizle</button><button type="submit">Doğrula →</button></nav>
+</form>
+<section><h2>Denetim raporu</h2><div id="results" role="status" aria-live="polite" tabindex="-1"></div></section>
+</div></main>
+<script>
+const form=document.querySelector('form'), results=document.querySelector('#results');
+const labels={VERIFIED:'Doğrulandı',CONTRADICTED:'Çürütüldü',UNVERIFIED:'Kanıt yetersiz',INCOMPLETE:'Görev eksik'};
+const states={COMPLETED:'Tamamlandı',UNSUPPORTED:'Desteklenmiyor',INSUFFICIENT_EVIDENCE:'Kanıt yetersiz',NOT_APPLICABLE:'Uygulanamaz'};
+const names=Object.fromEntries(Array.from(form.elements.modules,box=>[box.value,box.parentElement.textContent]));
+function add(parent,tag,value){
+ const item=document.createElement(tag);
+ item.textContent=typeof value==='object'?JSON.stringify(value,null,2):value;
+ parent.append(item);
+ return item;
+}
+function clearResults(){
+ results.replaceChildren();
+ add(results,'aside','Doğrulamadan sonra her iddianın kararını ve gerekçesini burada göreceksiniz. Kanıt eksikliği tek başına yanlışlık göstermez.');
+}
+clearResults();
+form.oninput=form.onreset=clearResults;
+document.querySelector('#sample').onclick=()=>{
+ form.reset();
+ form.elements.task.value='2 saat 45 dakika kaç dakikadır?';
+ form.elements.ai_output.value='145 dakika.';
+ form.elements.evidence.value='1 saat = 60 dakika.';
+ clearResults();
+};
+function show(parent,f){
+ const card=add(parent,'article','');
+ const status=Object.hasOwn(labels,f.status)?f.status:'UNVERIFIED';
+ add(card,'b',status+' · '+labels[status]).className=status;
+ add(card,'h3',f.claim||'İddia belirtilmedi');
+ if(f.frame){
+  add(card,'strong','İddianın yapısı');
+  const frame=add(card,'dl','');
+  frame.className='frame';
+  for(const [key,title] of Object.entries({entity:'Varlık',attribute:'Nitelik',value:'Değer',unit:'Birim',time:'Zaman / dönem',condition:'Koşul',negated:'Olumsuzluk'})){
+   const value=f.frame[key];
+   add(frame,'dt',title);
+   add(frame,'dd',typeof value==='boolean'?(value?'Var':'Yok'):value==null||value===''?'Belirtilmedi':value);
+  }
+ }
+ const refs=Array.isArray(f.refs)?f.refs:[];
+ if(refs.length){
+  const source=Array.from(form.elements.evidence.value);
+  add(card,'strong','Kanıttan alıntılar');
+  for(const ref of refs){
+   const {start,end,quote}=ref;
+   if(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>start&&end<=source.length&&source.slice(start,end).join('')===quote){
+    add(card,'div','Karakter aralığı ['+start+', '+end+') · İlk konum 0, bitiş hariç');
+    add(card,'blockquote',quote);
+   }else add(card,'aside','Alıntı konumu girilen kanıtla eşleşmedi. Kaynağı kontrol edin.');
+  }
+ }
+ const list=add(card,'dl','');
+ for(const [key,title] of Object.entries({evidence:'Kanıt',reason:'Gerekçe',fix:'Önerilen düzeltme',limit:'Doğrulama sınırı',module:'Modül'})){
+  if(key==='evidence'&&refs.length)continue;
+  if(f[key]){add(list,'dt',title);add(list,'dd',key==='module'?(names[f[key]]||f[key]):f[key]);}
+ }
+ if(f.fix || f.recheck?.length){
+  const verified=f.recheck_status==='VERIFIED';
+  add(card,'h3','Düzeltme kontrolü');
+  add(card,'b',verified?'VERIFIED · Bağımsız referansla doğrulandı':'UNVERIFIED · Bağımsız doğrulama yok').className=verified?'VERIFIED':'UNVERIFIED';
+  if(Array.isArray(f.recheck))for(const item of f.recheck){
+   const detail=add(card,'dl','');
+   for(const [key,title] of Object.entries({claim:'Kontrol edilen ifade',evidence:'Kanıt',reason:'Gerekçe',limit:'Sınır'})){
+    if(item[key]){add(detail,'dt',title);add(detail,'dd',item[key]);}
+   }
+  }
+ }
+}
+form.onsubmit=async event=>{
+ event.preventDefault();
+ const fields=new FormData(form);
+ const modules=fields.getAll('modules');
+ if(!modules.length){
+  results.textContent='En az bir kontrol modülü seçin.';
+  results.focus();
+  return;
+ }
+ const body=JSON.stringify({...Object.fromEntries(fields),modules});
+ const controls=Array.from(form.elements);
+ controls.forEach(el=>el.disabled=true);
+ results.textContent='Kontrol ediliyor…';
+ try{
+  const response=await fetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(20000)});
+  const data=await response.json();
+  results.replaceChildren();
+  if(data.error||!response.ok)add(results,'aside',data.error||'Sunucu isteği işleyemedi.');
+  else{
+   add(results,'aside','Tamamlanan kontrol yalnızca ilgili kuralı kapsar. Tüm yanıtın doğru olduğunu göstermez.');
+   add(results,'h3','Modüllerin durumu');
+   for(const check of data.checks||[]){
+    const row=add(results,'div','');
+    row.className='check';
+    const head=add(row,'header','');
+    add(head,'strong',names[check.module]||check.module);
+    add(head,'b',states[check.state]||check.state);
+    if(check.reason)add(row,'span',check.reason);
+   }
+   add(results,'h3','Bulgular ('+data.findings.length+')');
+   if(!data.findings.length)add(results,'aside','Seçili kontrollerle karar üretilemedi.');
+   data.findings.forEach(f=>show(results,f));
+  }
+ }catch(error){
+  results.textContent='Kontrol tamamlanamadı. Yerel sunucuyu kontrol edip tekrar deneyin.';
+ }finally{
+  controls.forEach(el=>el.disabled=false);
+  results.focus();
+ }
+};
+</script></html>
